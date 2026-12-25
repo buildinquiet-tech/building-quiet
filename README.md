@@ -44,6 +44,17 @@ claude plugin install starter --marketplace buildinquiet-tech/building-quiet
 
 A CLAUDE.md template, three setup skills (`/starter:claude-md`, `/starter:done-when`, `/starter:check-setup`) and two guards that block `rm -rf`, force pushes and `.env` reads, and still block if they break. Claude Code 2.1.295+. What each one is for: [plugins/starter/WHICH-ONE-WHEN.md](./plugins/starter/WHICH-ONE-WHEN.md).
 
+### Free hook: block `rm -rf`
+
+A "never delete" line in CLAUDE.md is still up to the model. A hook isn't: [`hooks/block-rm-rf.py`](./hooks/block-rm-rf.py) checks every Bash command before it runs and exits 2 on `rm -rf`, `rm -fr` or `rm -r -f`, which refuses the call. Plain `rm` and everything else still run. It blocks this one command; add a line for each other delete you want stopped.
+
+Add it to `.claude/settings.json`:
+
+```json
+{"hooks": {"PreToolUse": [{"matcher": "Bash",
+  "hooks": [{"type": "command", "command": "python3 hooks/block-rm-rf.py"}]}]}}
+```
+
 ### Free downloads
 
 | Product | Get it |
