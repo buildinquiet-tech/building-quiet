@@ -46,7 +46,7 @@ A CLAUDE.md template, three setup skills (`/starter:claude-md`, `/starter:done-w
 
 ### Free hook: block `rm -rf`
 
-A "never delete" line in CLAUDE.md is still up to the model. A hook isn't: [`hooks/block-rm-rf.py`](./hooks/block-rm-rf.py) checks every Bash command before it runs and exits 2 on `rm -rf`, `rm -fr` or `rm -r -f`, which refuses the call. Plain `rm` and everything else still run. It blocks this one command; add a line for each other delete you want stopped.
+A "never delete" line in CLAUDE.md is still up to the model. A hook isn't: [`hooks/block-rm-rf.py`](./hooks/block-rm-rf.py) checks every Bash command before it runs and exits 2 on `rm -rf` in any flag order (`-rf`, `-fr`, `-rfv`, `-r -f`, `-Rf`, `--recursive --force`, with `sudo` or `/bin/rm` too), which refuses the call. Plain `rm`, `rm -f` and `rm -r` still run. It blocks this one command; add a line for each other delete you want stopped.
 
 Add it to `.claude/settings.json`:
 
